@@ -168,3 +168,269 @@ button {
   background: #c41616;
 }
 
+/* Popup background overlay */
+.popup {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Popup box */
+.popup-content {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fc0202;
+  animation: swell 0.5s ease forwards;
+  transform: scale(0); /* starts small */
+}
+
+/* Swelling animation */
+@keyframes swell {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Restart button */
+#popupRestartBtn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #fc0202;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#popupRestartBtn:hover {
+  transform: scale(1.1);
+  background: #c41616;
+}
+
+/* Popup background overlay */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px); /* subtle blur on board */
+}
+
+/* Bubble container */
+.popup-content {
+  position: relative;
+  background: linear-gradient(145deg, #fff, #f1f1f1);
+  padding: 40px 60px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #000;
+  animation: swell 0.5s ease forwards, floaty 3s infinite ease-in-out;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  overflow: visible;
+}
+
+/* Sonic waves around the bubble */
+.popup-content::before,
+.popup-content::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  animation: ripple 2.5s infinite;
+  z-index: -1;
+  opacity: 0.8;
+}
+
+/* Different wave colors */
+.popup-content::before {
+  border: 3px solid red;
+  animation-delay: 0s;
+}
+.popup-content::after {
+  border: 3px solid white;
+  animation-delay: 1.2s;
+}
+
+/* Extra ripple rings using spans */
+.popup-content span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140%;
+  height: 140%;
+  border-radius: 50%;
+  border: 3px solid grey;
+  transform: translate(-50%, -50%) scale(0.5);
+  animation: ripple 3s infinite;
+  z-index: -1;
+  opacity: 0.6;
+}
+.popup-content span:nth-child(1) {
+  border-color: black;
+  animation-delay: 0.8s;
+}
+
+/* Bubble swelling animation */
+@keyframes swell {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Gentle floating effect */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.02); }
+}
+
+/* Ripple wave animation */
+@keyframes ripple {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+}
+
+/* Restart button inside bubble */
+#popupRestartBtn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #fc0202;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#popupRestartBtn:hover {
+  transform: scale(1.1);
+  background: #c41616;
+}
+
+/* Popup container (same as before) */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.popup-content {
+  position: relative;
+  background: linear-gradient(145deg, #fff, #f1f1f1);
+  padding: 40px 60px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #000;
+  animation: swell 0.5s ease forwards, floaty 3s infinite ease-in-out;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  overflow: visible;
+}
+
+/* ----- LINE WAVES ----- */
+.popup-content span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 3px; /* thin line */
+  background: red; /* default color */
+  transform: translate(-50%, -50%) scaleX(0.3);
+  opacity: 0.7;
+  animation: lineWave 2s infinite;
+  z-index: -1;
+}
+
+/* Different colors + delays */
+.popup-content span:nth-child(3) { /* first line */
+  background: red;
+  animation-delay: 0s;
+}
+.popup-content span:nth-child(4) { /* second line */
+  background: grey;
+  animation-delay: 0.5s;
+}
+.popup-content span:nth-child(5) { /* third line */
+  background: white;
+  animation-delay: 1s;
+}
+.popup-content span:nth-child(6) { /* fourth line */
+  background: black;
+  animation-delay: 1.5s;
+}
+
+/* Keyframes for line waves */
+@keyframes lineWave {
+  0% { transform: translate(-50%, -50%) scaleX(0.3); opacity: 0.8; }
+  70% { transform: translate(-50%, -50%) scaleX(1.5); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scaleX(2); opacity: 0; }
+}
+
+/* Bubble swelling animation */
+@keyframes swell {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Gentle floating effect */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.02); }
+}
+
+/* Restart button inside bubble */
+#popupRestartBtn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #fc0202;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#popupRestartBtn:hover {
+  transform: scale(1.1);
+  background: #c41616;
+}
+
