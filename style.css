@@ -4,33 +4,38 @@ body {
   flex-direction: column;
   align-items: center;
   margin-top: 50px;
-  background: #f4f4f4;
+  background: #350101;
 }
 
 h1 {
+  display: flex;
   margin-bottom: 20px;
+  color: rgb(252, 250, 248);
 }
 
 .board {
   display: grid;
-  grid-template-columns: repeat(3, 100px);
-  grid-template-rows: repeat(3, 100px);
+  grid-template-columns: repeat(4, 100px);
+  grid-template-rows: repeat(4, 100px);
   gap: 5px;
 }
 
 .cell {
-  background: white;
-  border: 2px solid #444;
+  background: rgb(248, 246, 246, );
+  border: 2px solid #fc0202;
   font-size: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   user-select: none;
+  border-radius: 8px;
 }
 
 .cell:hover {
-  background: #eee;
+  background: #c41616;
+  transform: translateY(-5px);
+  box-shadow: #c41616;
 }
 
 .info {
@@ -41,4 +46,125 @@ h1 {
 button {
   padding: 10px 20px;
   font-size: 1rem;
+  color: black;
 }
+
+#status {
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(4, 80px);
+  grid-template-rows: repeat(4, 80px);
+  gap: 5px;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  background: #000000;
+  color: rgb(7, 7, 7);
+  border: 2px solid #fc0404;
+  cursor: pointer;
+  position: relative;
+}
+
+.cell.win {
+  color: red; /* make the X or O red */
+}
+
+.cell.win::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: red;
+  transform: translateY(-50%);
+}
+
+#board {
+  position: relative; /* allow absolute positioning of strike line */
+  display: grid;
+  grid-template-columns: repeat(4, 80px);
+  grid-template-rows: repeat(4, 80px);
+  gap: 5px;
+}
+
+.cell.win {
+  color: red; /* make the X or O red */
+}
+
+.strike-line {
+  position: absolute;
+  height: 4px;
+  background: red;
+  transform-origin: 0 50%;
+  z-index: 2;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  background: #000000;
+  color: white; /* default character color */
+  border: 2px solid #fc0404;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease; /* smooth transition */
+}
+
+.cell.win {
+  color: red; /* make the X or O red when part of winning combo */
+}
+
+.strike-line {
+  position: absolute;
+  height: 4px;
+  background: red;
+  transform-origin: 0 50%;
+  z-index: 2;
+}
+
+/* BLIND MODE */
+.blind-mode .cell {
+  color: black; /* same as background = invisible */
+}
+
+.blind-mode .cell:hover {
+  color: red; /* reveal character on hover */
+}
+
+.blind-mode .cell.win {
+  color: red !important; /* winners are always shown */
+}
+
+#blindBtn {
+  display: block;
+  margin: 20px auto;   /* centers horizontally */
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #fc0202;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#blindBtn:hover {
+  transform: scale(1.1);
+  background: #c41616;
+}
+
